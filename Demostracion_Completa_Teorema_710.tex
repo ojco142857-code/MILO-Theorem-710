@@ -1,0 +1,107 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+
+\title{Demostración completa del Teorema \#710 de MILO:\\
+Coprimalidades reforzadas de Bézout en $c = 1$, dualidad $M^2 \mid (C_0^2 + D_0^2)$\\
+frente a $\gcd(M, C_0^2 - D_0^2) = 1$ y separación $2$-ádica en $Q \pm S$}
+\author{Guillermo Antonio Rojas Avilés\\MILO, Honda, Tolima, Colombia\\\url{https://cuadradosmagicos3x3.com/}}
+\date{9 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introducción y alcance del resultado}
+El proyecto MILO estudia la existencia o imposibilidad de una matriz mágica primitiva $3 \times 3$ formada por nueve cuadrados enteros estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$) y distintos con ocho sumas mágicas iguales. Cerrados los centros primitivos con a lo sumo dos divisores primos distintos (Niveles $N_1$ y $N_2$), el Nivel 3 ($N_3$) analiza los centros triprimos $E = L^2 = p^{2a} q^{2b} r^{2c}$ ($p, q, r \equiv 1 \pmod 4$). En la rama $c = 1$, la separación aritmética entre factores opuestos ($C_0 \pm D_0$ en simplemente central, $Q \pm S$ en doblemente central) constituye una herramienta central para evitar divisores comunes ocultos al descender por divisores impares $M \mid P Q$.
+
+\textbf{Enunciado completo (Teorema \#710 y extensión estructural de cuatro motores).}
+El Teorema \#710 del Índice Maestro de MILO (\path{coprimalidad_reforzada_c1}, Sección 8.31, líneas 220--280 de \path{FORMAL_N3/AuditoriaSeccion8_31.lean}) establece:
+\begin{quote}
+\emph{Sean $M, P Q, W, C_0, D_0 \in \mathbb{Z}$ con $C_0 \equiv 1 \pmod 2$, $D_0 \equiv 0 \pmod 2$, $\operatorname{IsCoprime} C_0 D_0$, $M \equiv 1 \pmod 2$, $M \mid P Q$ y $D_0^2 + C_0^2 = W^2 (P Q)^2$. Entonces:}
+\begin{enumerate}
+  \item \emph{$\operatorname{IsCoprime} (C_0 - D_0) (C_0 + D_0)$,}
+  \item \emph{$\operatorname{IsCoprime} M (C_0^2 - D_0^2)$, $\operatorname{IsCoprime} M (C_0 - D_0)$ y $\operatorname{IsCoprime} M (C_0 + D_0)$,}
+  \item \emph{para cualesquiera $D, Q, S \in \mathbb{Z}$ con $\operatorname{IsCoprime} D 2$, $\neg \operatorname{IsUnit} D$ e $\operatorname{IsCoprime} Q S$, es imposible $D \mid (Q - S) \land D \mid (Q + S)$.}
+\end{enumerate}
+\end{quote}
+Desarrollamos paso a paso la prueba constructiva del Teorema \#710 y sus cuatro motores estructurales: dualidad $M^2 \mid (C_0^2 + D_0^2)$ frente a $\gcd(M, C_0^2 - D_0^2) = 1$ (Motor 1), congruencias $\bmod\,4, \bmod\,8$ y separación $2$-ádica (Motor 2), necesidad formal de hipótesis mediante contraejemplos (Motor 3) y testigos explícitos con coeficientes de Bézout (Motor 4).
+
+\textbf{Delimitación honesta del alcance.} Esta demostración certifica incondicionalmente las coprimalidades reforzadas, la dualidad en $C_0^2 \pm D_0^2$ y la separación $2$-ádica en $c = 1$. No cierra por sí sola las configuraciones abiertas restantes de $c = 1$ ni el Nivel 3 ($N_3$) global; tanto $N_3$ como el problema general $9/9$ estrictamente positivo ($\omega(E) \ge 4$) permanecen abiertos.
+
+\section{Paso 1: Demostración constructiva del Teorema \#710}
+\textbf{1.1. Construcción de $\operatorname{IsCoprime} (C_0 - D_0) (C_0 + D_0)$.}
+Como $C_0 \equiv 1 \pmod 2$ y $D_0 \equiv 0 \pmod 2$, la diferencia $C_0 - D_0$ es impar, escribiéndose $C_0 - D_0 = 2 t + 1$ ($t = (C_0 - D_0 - 1)/2$), lo que entrega la identidad de Bézout
+\[
+1 \cdot (C_0 - D_0) + (-t) \cdot 2 = 1.
+\]
+Por otra parte, de $\operatorname{IsCoprime} C_0 D_0$ existen $a, b \in \mathbb{Z}$ con $a C_0 + b D_0 = 1$, de donde
+\[
+(a - b)(C_0 - D_0) + (a + b)(C_0 + D_0) = 2(a C_0 + b D_0) = 2.
+\]
+Sustituyendo $2$ en $r(C_0 - D_0) + s \cdot 2 = 1$ (con $r = 1, s = -t$) obtenemos la relación explícita de Bézout:
+\[
+\big(r + s(a - b)\big)(C_0 - D_0) + \big(s(a + b)\big)(C_0 + D_0) = 1.
+\]
+
+\textbf{1.2. Construcción de $\operatorname{IsCoprime} M (C_0^2 - D_0^2)$ y $\operatorname{IsCoprime} M (C_0 \pm D_0)$.}
+Escribimos $P Q = M m_{PQ}$. Como $\operatorname{IsCoprime} C_0 D_0$, multiplicando consigo misma resulta $\operatorname{IsCoprime} C_0^2 D_0$, es decir, $a C_0^2 + b D_0 = 1$. Sustituyendo $C_0^2 = W^2 (M m_{PQ})^2 - D_0^2$ se obtiene
+\[
+(a W^2 M m_{PQ}^2) \cdot M + (b - a D_0) \cdot D_0 = a (W^2 M^2 m_{PQ}^2 - D_0^2) + b D_0 = 1,
+\]
+certificando $\operatorname{IsCoprime} M D_0$ y por tanto $\operatorname{IsCoprime} M D_0^2$. Como $M$ es impar, $\operatorname{IsCoprime} M 2$, luego $\operatorname{IsCoprime} M (2 D_0^2)$: existen $a', b' \in \mathbb{Z}$ con $a' M + b' (2 D_0^2) = 1$. Usando ahora $C_0^2 - D_0^2 = W^2 (M m_{PQ})^2 - 2 D_0^2$:
+\[
+(a' + b' W^2 M m_{PQ}^2) \cdot M + (-b') \cdot (C_0^2 - D_0^2) = a' M + b' (2 D_0^2) = 1,
+\]
+lo que prueba $\operatorname{IsCoprime} M (C_0^2 - D_0^2)$. Factorizando $C_0^2 - D_0^2 = (C_0 + D_0)(C_0 - D_0)$ se deducen de inmediato:
+\[
+u M + \big(v(C_0 + D_0)\big)(C_0 - D_0) = 1, \qquad u M + \big(v(C_0 - D_0)\big)(C_0 + D_0) = 1.
+\]
+
+\textbf{1.3. Separación en doblemente central.}
+Supóngase por contradicción que $D \mid (Q - S)$ ($Q - S = D u$) y $D \mid (Q + S)$ ($Q + S = D v$). Sumando y restando resulta $2 Q = D(u + v)$ y $2 S = D(v - u)$, es decir $D \mid 2 Q$ y $D \mid 2 S$. Al ser $\operatorname{IsCoprime} D 2$, el lema de Euclides da $D \mid Q$ ($Q = D k_Q$) y $D \mid S$ ($S = D k_S$). Como $\operatorname{IsCoprime} Q S$ ($r Q + s S = 1$), resulta $D(r k_Q + s k_S) = 1$, contradiciendo $\neg \operatorname{IsUnit} D$. \hfill$\square$
+
+\section{Paso 2: Dualidad $M^2 \mid (C_0^2 + D_0^2)$ y congruencias $\bmod\,4, \bmod\,8$ (Motores 1 y 2)}
+\textbf{Motor 1 (Dualidad y levantamiento cuadrático):} Con $P Q = M m_{PQ}$, la norma da $C_0^2 + D_0^2 = M^2 (W^2 m_{PQ}^2)$, luego $M^2 \mid (C_0^2 + D_0^2)$, en contraste agudo con $\gcd(M, C_0^2 - D_0^2) = 1$. Por simetría entre $C_0$ y $D_0$, $\operatorname{IsCoprime} D_0^2 C_0$ y $D_0^2 = W^2 M^2 m_{PQ}^2 - C_0^2$ producen también $\operatorname{IsCoprime} M C_0$. Además, la propiedad multiplicativa de `IsCoprime` levanta automáticamente a $\operatorname{IsCoprime} ((C_0 - D_0)^2) ((C_0 + D_0)^2)$ y $\operatorname{IsCoprime} M ((C_0^2 - D_0^2)^2)$.
+
+\textbf{Motor 2 (Congruencias y separación $2$-ádica):}
+\begin{itemize}
+  \item Con $C_0 = 2 c + 1$ y $D_0 = 2 d$, resulta $C_0^2 - D_0^2 = 4(c^2 + c - d^2) + 1 \equiv 1 \pmod 4$.
+  \item Si además $4 \mid D_0$ ($D_0 = 4 d'$), como $c^2 + c = c(c+1)$ es siempre par ($2 t$), se obtiene $C_0^2 - D_0^2 = 8(t - 2 (d')^2) + 1 \equiv 1 \pmod 8$.
+  \item En doblemente central, si $Q \equiv S \equiv 1 \pmod 4$, entonces $Q + S \equiv 2 \pmod 4$ (luego $4 \nmid Q + S$) y $4 \mid (Q - S)$, concentrando en $Q - S$ toda la valoración $2$-ádica superior a $2$. \hfill$\square$
+\end{itemize}
+
+\section{Paso 3: Necesidad de hipótesis y testigos de Bézout (Motores 3 y 4)}
+\textbf{Necesidad (Motor 3):}
+\begin{itemize}
+  \item Sin paridad opuesta de $(C_0, D_0)$: $C_0 = 3, D_0 = 1$ son coprimos, pero $C_0 - D_0 = 2$ y $C_0 + D_0 = 4$ tienen $\gcd = 2 \ne 1$.
+  \item Sin $M$ impar: $M = 2$ divide a $3^2 - 1^2 = 8$, luego $\neg\operatorname{IsCoprime} 2 (3^2 - 1^2)$.
+  \item Sin $\operatorname{IsCoprime} D 2$: $D = 2$ no es unidad, $\gcd(5, 3) = 1$, pero $2 \mid (5 - 3)$ y $2 \mid (5 + 3)$.
+\end{itemize}
+
+\textbf{Testigos explícitos de Bézout (Motor 4):}
+\begin{itemize}
+  \item \textbf{Simplemente central:} $(C_0, D_0, P Q, W) = (33, 56, 65, 1)$ cumple $33^2 + 56^2 = 1089 + 3136 = 4225 = 65^2$, $C_0 - D_0 = -23$, $C_0 + D_0 = 89$, $C_0^2 - D_0^2 = -2047 \equiv 1 \pmod 8$, y:
+  \[
+  (-31)(-23) + (-8)(89) = 1, \quad 63\cdot 65 + 2(-2047) = 1, \quad 315\cdot 13 + 2(-2047) = 1, \quad 819\cdot 5 + 2(-2047) = 1.
+  \]
+  \item \textbf{Doblemente central:} $(Q, S) = (13, 5)$ cumple $2\cdot 13 + (-5)\cdot 5 = 1$, $Q - S = 8$, $Q + S = 18 \equiv 2 \pmod 4$.
+\end{itemize}
+
+\section{Paso 4: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+Ambos módulos (\path{Teorema710CoprimalidadReforzadaC1.lean} y \path{Teorema710CoprimalidadReforzadaC1Verificado.lean}) compilaron en serie en Lean 4.36.0 + Mathlib (\texttt{EXIT\_CODE=0}, cero \texttt{sorry}, sin \texttt{native\_decide}) con todas sus `6/6` declaraciones exclusivamente sobre axiomas estándar (\texttt{[propext, Classical.choice, Quot.sound]}).
+
+\textbf{Alcance honesto.} Quedan certificadas constructivamente las coprimalidades reforzadas, la dualidad en $C_0^2 \pm D_0^2$ y la separación $2$-ádica en $c = 1$; el cierre global de $N_3$ y el problema general $9/9$ estrictamente positivo ($\omega(E) \ge 4$) permanecen abiertos.
+
+\end{document}

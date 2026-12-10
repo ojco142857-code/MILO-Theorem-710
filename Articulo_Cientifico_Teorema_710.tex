@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+
+\title{Coprimalidades reforzadas de Bézout, dualidad $M^2 \mid (C_0^2 + D_0^2)$ frente a\\
+$\gcd(M, C_0^2 - D_0^2) = 1$ y separación $2$-ádica en la rama $c = 1$ de $N_3$\\[4pt]
+\large Teorema \#710 del Índice Maestro de MILO (\path{coprimalidad_reforzada_c1})}
+\author{Guillermo Antonio Rojas Avilés\\MILO, Honda, Tolima, Colombia\\\url{https://cuadradosmagicos3x3.com/}}
+\date{9 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En la investigación del proyecto MILO sobre la existencia de un cuadrado mágico primitivo $3 \times 3$ formado por nueve cuadrados enteros estrictamente positivos ($+z^2 > 0$) y distintos, el Nivel 3 ($N_3$, centros triprimos $E = p^{2a} q^{2b} r^{2c}$) estudia las factorizaciones gaussianas de la rama de una pareja coprima ($c = 1$). El \textbf{Teorema \#710} del Índice Maestro de MILO (\path{coprimalidad_reforzada_c1}, Sección 8.31) construye de forma explícita mediante identidades de Bézout sobre $\mathbb{Z}$ las coprimalidades reforzadas de las configuraciones simplemente y doblemente centrales: dada $D_0^2 + C_0^2 = W^2 (P Q)^2$ con $C_0$ impar, $D_0$ par, $\gcd(C_0, D_0) = 1$ y cualquier divisor impar $M \mid P Q$, se demuestran $\gcd(C_0 - D_0, C_0 + D_0) = 1$ y $\gcd(M, C_0^2 - D_0^2) = 1$ (implicando $\gcd(M, C_0 \pm D_0) = 1$), mientras que en el régimen doblemente central ningún divisor impar no unidad puede dividir simultáneamente a $Q - S$ y $Q + S$. En este artículo exponemos su demostración constructiva completa y desarrollamos cuatro motores estructurales derivados: la dualidad exacta $M^2 \mid (C_0^2 + D_0^2)$ frente a $\gcd(M, C_0^2 - D_0^2) = 1$, las congruencias exactas $\bmod\,4$ y $\bmod\,8$ con separación $2$-ádica en $Q \pm S$, pruebas formales de necesidad mediante contraejemplos y testigos explícitos con coeficientes de Bézout, todo verificado en Lean 4.36.0 + Mathlib sin \texttt{sorry} ni \texttt{native\_decide}.
+\end{abstract}
+
+\textbf{Palabras clave.} Cuadrados mágicos de cuadrados, centros triprimos ($N_3$), rama $c = 1$, identidades de Bézout, coprimalidad, separación $2$-ádica, verificación formal en Lean 4.
+
+\section{Introducción y alcance del resultado}
+El problema de determinar si existe una matriz mágica primitiva $3 \times 3$ cuyas nueve entradas son cuadrados enteros estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$) y distintos, con ocho sumas mágicas iguales (tres filas, tres columnas y dos diagonales), permanece abierto. Su marco moderno articula el enfoque elíptico de Bremner \cite{bremner}, la aritmética en enteros gaussianos y anillos finitos de Cain \cite{cain}, la existencia constructiva en órdenes $\ge 4$ probada por Rome y Yamagishi \cite{rome} y la geometría algebraica de la superficie asociada estudiada por Auel y Singer \cite{auel}.
+
+En el proyecto MILO quedaron previamente cerrados los centros primitivos con a lo sumo dos divisores primos distintos (Niveles $N_1$ y $N_2$). Dentro del nivel triprimo $N_3$ ($L = p^a q^b r^c$, $P = p^{2a}$, $Q = q^{2b}$, $W = r^{2c}$), la rama $c = 1$ separa los ejes especiales según cuántos primos son centrales. En las configuraciones simplemente centrales, las coordenadas reducidas $(C_0, D_0)$ satisfacen la ecuación de norma $D_0^2 + C_0^2 = W^2 (P Q)^2$ con $C_0$ impar, $D_0$ par y $\gcd(C_0, D_0) = 1$, mientras que en las configuraciones doblemente centrales aparecen factores opuestos $Q \pm S$ con $\gcd(Q, S) = 1$. Este artículo presenta la demostración constructiva y la verificación formal íntegra del \textbf{Teorema \#710} del Índice Maestro de MILO (\path{coprimalidad_reforzada_c1}, Sección 8.31 \cite{sec831}):
+
+\medskip
+\textbf{Teorema (Teorema \#710 — \path{coprimalidad_reforzada_c1} y dualidad aritmética).}
+\emph{Sean $M, P Q, W, C_0, D_0 \in \mathbb{Z}$ con $C_0 \equiv 1 \pmod 2$, $D_0 \equiv 0 \pmod 2$, $\gcd(C_0, D_0) = 1$, $M \equiv 1 \pmod 2$, $M \mid P Q$ y $D_0^2 + C_0^2 = W^2 (P Q)^2$. Entonces:}
+\begin{enumerate}
+  \item \emph{$\gcd(C_0 - D_0, C_0 + D_0) = 1$, $\gcd(M, C_0^2 - D_0^2) = 1$, $\gcd(M, C_0 - D_0) = 1$ y $\gcd(M, C_0 + D_0) = 1$, en contraste directo con la divisibilidad exacta $M^2 \mid (C_0^2 + D_0^2)$.}
+  \item \emph{En todo par coprimo $(Q, S)$, ningún entero impar no unidad $D$ puede dividir simultáneamente a $Q - S$ y $Q + S$.}
+  \item \emph{Además, $(C_0^2 - D_0^2) \equiv 1 \pmod 4$, bajo $4 \mid D_0$ rige $(C_0^2 - D_0^2) \equiv 1 \pmod 8$, y cuando $Q \equiv S \equiv 1 \pmod 4$ se tiene $(Q + S) \equiv 2 \pmod 4$ ($4 \nmid Q + S$) y $4 \mid (Q - S)$.}
+\end{enumerate}
+\medskip
+
+\textbf{Delimitación honesta del alcance.} Este resultado certifica de manera constructiva e incondicional las coprimalidades reforzadas, la dualidad $M^2 \mid (C_0^2 + D_0^2)$ frente a $\gcd(M, C_0^2 - D_0^2) = 1$ y la separación $2$-ádica en la rama $c = 1$ de $N_3$. No cierra por sí solo las configuraciones abiertas restantes de $c = 1$ ni el Nivel 3 ($N_3$) global; tanto $N_3$ como el problema general $9/9$ estrictamente positivo ($\omega(E) \ge 4$) permanecen abiertos.
+
+\section{Construcción explícita de Bézout y dualidad en $C_0^2 \pm D_0^2$}
+Todas las coprimalidades del Teorema \#710 se demuestran constructivamente exhibiendo coeficientes explícitos de Bézout sobre $\mathbb{Z}$ \cite{dem}:
+\begin{enumerate}
+  \item \textbf{Coprimalidad de $C_0 - D_0$ y $C_0 + D_0$:} De $a C_0 + b D_0 = 1$ resulta $(a - b)(C_0 - D_0) + (a + b)(C_0 + D_0) = 2$. Como $C_0 - D_0$ es impar, existen $r, s \in \mathbb{Z}$ con $r(C_0 - D_0) + 2 s = 1$, de donde $(r + s(a - b))(C_0 - D_0) + s(a + b)(C_0 + D_0) = 1$.
+  \item \textbf{Dualidad $M^2 \mid (C_0^2 + D_0^2)$ frente a $\gcd(M, C_0^2 - D_0^2) = 1$:} Escribiendo $P Q = M m_{PQ}$, la norma da $C_0^2 + D_0^2 = M^2 (W^2 m_{PQ}^2)$ (luego $M^2 \mid (C_0^2 + D_0^2)$, Motor 1). Por otro lado, $\gcd(C_0^2, D_0) = 1$ y $C_0^2 = W^2 M^2 m_{PQ}^2 - D_0^2$ producen $\gcd(M, D_0) = 1$; al ser $M$ impar se deduce $\gcd(M, 2 D_0^2) = 1$. Finalmente, de $C_0^2 - D_0^2 = W^2 M^2 m_{PQ}^2 - 2 D_0^2$ y $a M + b (2 D_0^2) = 1$ sigue $(a + b W^2 M m_{PQ}^2) M + (-b)(C_0^2 - D_0^2) = 1$, certificando $\gcd(M, C_0^2 - D_0^2) = 1$ y, por factorización $(C_0 - D_0)(C_0 + D_0)$, también $\gcd(M, C_0 \pm D_0) = 1$.
+  \item \textbf{Separación en doblemente central:} Si $D \mid (Q - S)$ y $D \mid (Q + S)$, entonces $D \mid 2 Q$ y $D \mid 2 S$; al ser $\gcd(D, 2) = 1$ resulta $D \mid Q$ y $D \mid S$, forzando $D \mid 1$ ($\operatorname{IsUnit} D$) por $\gcd(Q, S) = 1$, contradicción.
+\end{enumerate}
+
+\section{Separación $2$-ádica, necesidad de hipótesis y testigos de Bézout}
+El Motor 2 establece $(C_0^2 - D_0^2) \equiv 1 \pmod 4$, su refinamiento $(C_0^2 - D_0^2) \equiv 1 \pmod 8$ bajo $4 \mid D_0$, y la separación $2$-ádica $Q \equiv S \equiv 1 \pmod 4 \implies (Q + S) \equiv 2 \pmod 4 \land 4 \mid (Q - S)$. El Motor 3 prueba la necesidad estricta de la paridad opuesta de $(C_0, D_0)$ (contraejemplo $C_0 = 3, D_0 = 1$), de $M$ impar (contraejemplo $M = 2$) y de $\gcd(D, 2) = 1$ (contraejemplo $D = 2, Q = 5, S = 3$). El Motor 4 certifica explícitamente el testigo $C_0 = 33, D_0 = 56, P Q = 65 = 5 \cdot 13, W = 1$ ($33^2 + 56^2 = 65^2$), con identidades exactas de Bézout $(-31)(-23) + (-8)(89) = 1$ y $63 \cdot 65 + 2(-2047) = 1$ (además de $M = 5$ y $M = 13$), junto con $(Q, S) = (13, 5)$ ($Q - S = 8$, $Q + S = 18 \equiv 2 \pmod 4$).
+
+\section{Verificación formal en Lean 4.36.0 + Mathlib}
+El paquete \path{10_Teorema_710_Coprimalidad_Reforzada_C1/} contiene el extracto puro (\texttt{Teorema710\allowbreak CoprimalidadReforzadaC1.lean}) y el objetivo Lake extendido (\texttt{Teorema710\allowbreak CoprimalidadReforzadaC1\allowbreak Verificado.lean}), compilados en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{EXIT\_CODE=0}, cero \texttt{sorry}, cero \texttt{sorryAx}, sin \texttt{native\_decide}, exclusivamente sobre axiomas estándar):
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{57mm}p{59mm}p{39mm}@{}}
+\hline
+\textbf{Declaración en Lean 4} & \textbf{Contenido certificado} & \textbf{Axiomas (\texttt{\#print axioms})} \\
+\hline
+\texttt{coprimalidad\_reforzada\_c1} & Teorema \#710 puro (5 coprimalidades/separaciones) & \texttt{propext, choice, Quot.sound} \\
+\texttt{dualidad\_divisibilidad\_y\_potencias\_710} & Motor 1: $M^2 \mid (C_0^2+D_0^2)$, $\gcd(M,C_0)$, $\gcd(M,D_0)$ & \texttt{propext, choice, Quot.sound} \\
+\texttt{congruencia\_mod8\_y\_separacion\_}\\\texttt{2adica\_710} & Motor 2: residuos $\bmod\,4, \bmod\,8$ y separación $Q \pm S$ & \texttt{propext, choice, Quot.sound} \\
+\texttt{necesidad\_hipotesis\_710} & Motor 3: 3 contraejemplos formales de necesidad & \texttt{propext, Quot.sound} \\
+\texttt{testigos\_aritmeticos\_consistencia\_710} & Motor 4: testigos de Bézout sobre $(33, 56, 65)$ y $(13, 5)$ & \texttt{propext} \\
+\texttt{teorema\_710\_maestro\_coprimalidad\_}\\\texttt{reforzada\_c1} & Teorema Maestro unificado del Logro \#10 & \texttt{propext, choice, Quot.sound} \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{bremner} A. Bremner, \emph{On squares of squares}, Acta Arithmetica 88 (1999), 289--297. \url{https://matwbn.icm.edu.pl/ksiazki/aa/aa88/aa8837.pdf}.
+\bibitem{cain} O. Cain, \emph{Gaussian Integers, Rings, Finite Fields, and the Magic Square of Squares}, arXiv:1908.03236 (2019). \url{https://arxiv.org/abs/1908.03236}.
+\bibitem{rome} N. Rome y S. Yamagishi, \emph{On the existence of magic squares of powers}, Research in Number Theory 11, 91 (2025). \url{https://doi.org/10.1007/s40993-025-00671-5}.
+\bibitem{auel} A. Auel y B. Singer, \emph{The algebraic geometry of 3-by-3 magic squares of squares}, arXiv:2609.09351 (2026). \url{https://arxiv.org/abs/2609.09351}.
+\bibitem{sec831} Sistema MILO. Sección 8.31, \path{FORMAL_N3/AuditoriaSeccion8_31.lean}, declaración \path{coprimalidad_reforzada_c1} (líneas 220--280).
+\bibitem{dem} G. A. Rojas Avilés (Sistema MILO). \emph{Demostración completa del Teorema \#710 de MILO}. Documento adjunto del paquete \path{10_Teorema_710_Coprimalidad_Reforzada_C1}.
+\end{thebibliography}
+\end{document}

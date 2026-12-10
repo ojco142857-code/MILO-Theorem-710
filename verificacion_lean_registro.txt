@@ -1,0 +1,21 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'CuadradosMagicos3x3.Nivel3.Seccion8_31.coprimalidad_reforzada_c1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_31.coprimalidad_reforzada_c1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_31.dualidad_divisibilidad_y_potencias_710' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_31.congruencia_mod8_y_separacion_2adica_710' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_31.necesidad_hipotesis_710' depends on axioms: [propext, Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_31.testigos_aritmeticos_consistencia_710' depends on axioms: [propext]
+'CuadradosMagicos3x3.Nivel3.Seccion8_31.teorema_710_maestro_coprimalidad_reforzada_c1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_CODE_1: 0
+EXIT_CODE_2: 0
+LEAN_ACTIVOS: 0

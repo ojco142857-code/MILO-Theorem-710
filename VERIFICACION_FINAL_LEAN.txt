@@ -1,0 +1,27 @@
+VERIFICACION FINAL EN LEAN 4.36.0 + MATHLIB — LOGRO #10 (TEOREMA #710)
+=======================================================================
+Carpeta: F:\DEMOSTRACION\LOGROS_MATEMATICOS\10_Teorema_710_Coprimalidad_Reforzada_C1
+Fecha y hora (Honda, Tolima): 2026-12-09 13:22 (-05:00)
+Toolchain: Lean 4.36.0 (leanprover/lean4:v4.36.0) + Mathlib local (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+Ejecucion: estrictamente en serie (LEAN_NUM_THREADS=1, -j 1, LEAN_ACTIVOS: 0)
+
+Comandos ejecutados:
+  1. lean -j 1 --root=/tmp/lean_logro710 -o /tmp/lean_logro710/Teorema710CoprimalidadReforzadaC1.olean Teorema710CoprimalidadReforzadaC1.lean
+     -> EXIT_CODE_1: 0 (0 errores, 0 warnings)
+  2. lean -j 1 --root=/tmp/lean_logro710 Teorema710CoprimalidadReforzadaC1Verificado.lean
+     -> EXIT_CODE_2: 0 (0 errores, 0 warnings)
+
+Declaraciones certificadas (6/6 exclusivamente sobre axiomas estandar):
+  - CuadradosMagicos3x3.Nivel3.Seccion8_31.coprimalidad_reforzada_c1                  : [propext, Classical.choice, Quot.sound]
+  - CuadradosMagicos3x3.Nivel3.Seccion8_31.dualidad_divisibilidad_y_potencias_710     : [propext, Classical.choice, Quot.sound]
+  - CuadradosMagicos3x3.Nivel3.Seccion8_31.congruencia_mod8_y_separacion_2adica_710   : [propext, Classical.choice, Quot.sound]
+  - CuadradosMagicos3x3.Nivel3.Seccion8_31.necesidad_hipotesis_710                    : [propext, Quot.sound]
+  - CuadradosMagicos3x3.Nivel3.Seccion8_31.testigos_aritmeticos_consistencia_710      : [propext]
+  - CuadradosMagicos3x3.Nivel3.Seccion8_31.teorema_710_maestro_coprimalidad_reforzada_c1 : [propext, Classical.choice, Quot.sound]
+
+Cero sorry, cero sorryAx, sin native_decide.
+Contraste exacto SymPy 1.14.0: identidades de Bezout sobre (C0, D0, PQ, W) = (33, 56, 65, 1)
+con M en {5, 13, 65}, congruencia C0^2 - D0^2 = -2047 == 1 (mod 8), y separacion 2-adica en (Q, S) = (13, 5).
+Documentos PDF compilados en directorio temporal con MiKTeX (3 pasadas, 0 errores, 0 referencias indefinidas):
+  - Articulo_Cientifico_Teorema_710.pdf (3 paginas)
+  - Demostracion_Completa_Teorema_710.pdf (3 paginas)
