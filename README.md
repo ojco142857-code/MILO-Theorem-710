@@ -1,4 +1,4 @@
-# Logro Matemático #10 — Teorema #710 de MILO (`coprimalidad_reforzada_c1`)
+# Teorema #710 de MILO (`coprimalidad_reforzada_c1`)
 
 ## Español
 
